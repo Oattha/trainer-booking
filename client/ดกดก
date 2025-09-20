@@ -1,0 +1,48 @@
+✅ สิ่งที่ต้องติดตั้ง (Frontend)
+
+React + React DOM (พื้นฐานของ React app)
+
+npm install react react-dom
+
+npx tsc --init
+
+
+React Router DOM (ใช้ <Routes> และ <Route>)
+
+npm install react-router-dom
+
+
+Zustand (store สำหรับ auth.ts)
+
+npm install zustand
+
+
+Axios (เรียก API backend ผ่าน api.ts)
+
+npm install axios
+
+
+Tailwind CSS + PostCSS + Autoprefixer
+(ใช้กับ index.css ที่คุณมีอยู่แล้ว)
+
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+
+แล้วแก้ tailwind.config.js ให้สแกนไฟล์ .tsx:
+
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+
+TypeScript + Types (ถ้ายังไม่ได้ติดตั้ง)
+
+npm install -D typescript @types/react @types/react-dom

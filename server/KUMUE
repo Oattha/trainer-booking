@@ -1,0 +1,123 @@
+trainer-booking/
+├─ server/
+│ ├─ package.json
+│ ├─ .env.example
+│ ├─ prisma/
+│ │ └─ schema.prisma
+│ └─ src/
+│ ├─ index.js
+│ ├─ lib/
+│ │ └─ prisma.js
+│ ├─ middlewares/
+│ │ └─ auth.js
+│ ├─ controllers/
+│ │ ├─ authController.js
+│ │ ├─ trainerController.js
+│ │ ├─ bookingController.js
+│ │ └─ reviewController.js
+│ ├─ routes/
+│ │ ├─ authRoutes.js
+│ │ ├─ trainerRoutes.js
+│ │ ├─ bookingRoutes.js
+│ │ └─ reviewRoutes.js
+│ └─ uploads/ # auto-created at runtime
+│
+└─ client/
+├─ package.json
+├─ index.html
+└─ src/
+├─ main.tsx
+├─ App.tsx
+├─ lib/api.ts
+├─ store/auth.ts
+├─ components/
+│ └─ Navbar.tsx
+└─ pages/
+├─ Login.tsx
+├─ Trainers.tsx
+├─ TrainerDetail.tsx
+├─ AdminDashboard.tsx
+└─ NotFound.tsx
+
+
+
+1) **Setup DB**: Start PostgreSQL and create a database `trainer_booking`.
+2) **Server**
+```bash
+cd server
+cp .env.example .env
+npm i
+npm install cors
+npm run prisma:generate
+npm run prisma:migrate
+# (optional) open prisma studio: npm run prisma:studio
+npm run dev
+```
+3) **Client**
+```bash
+cd ../client
+npm i
+npm run dev
+```
+- Frontend: http://localhost:5173
+- Backend: http://localhost:5001
+
+
+
+1. สร้าง Database
+CREATE DATABASE trainer_booking;
+
+2. สร้าง User (ถ้าไม่ใช้ postgres)
+CREATE USER trainer_user WITH PASSWORD '123456';
+
+3. ให้สิทธิ์ User กับ Database และ Schema
+GRANT ALL PRIVILEGES ON DATABASE trainer_booking TO trainer_user;
+ALTER DATABASE trainer_booking OWNER TO trainer_user;
+
+ALTER SCHEMA public OWNER TO trainer_user;
+GRANT ALL ON SCHEMA public TO trainer_user;
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO trainer_user;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO trainer_user;
+GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO trainer_user;
+
+-- ตั้งสิทธิ์ default สำหรับ object ใหม่ ๆ
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO trainer_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO trainer_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO trainer_user;
+
+4. ตั้งค่า .env
+DATABASE_URL="postgresql://trainer_user:123456@localhost:5432/trainer_booking?schema=public"
+JWT_SECRET=change_me_super_secret
+JWT_EXPIRES=7d
+PORT=5001
+CLIENT_ORIGIN=http://localhost:5173
+
+5. รันคำสั่ง Prisma
+npm run prisma:generate
+npm run prisma:migrate
+
+
+ถ้าเห็นข้อความ:
+
+Your database is now in sync with your schema.
+
+
+
+C:\Users\Acer\OneDrive\เดสก์ท็อป\trainer-booking\server\.env
+# Prisma
+DATABASE_URL="postgresql://trainer_user:123456@localhost:5432/trainer_booking?schema=public"
+
+
+
+CLOUDINARY_CLOUD_NAME=""
+CLOUDINARY_API_KEY=""
+CLOUDINARY_API_SECRET=""
+# JWT
+JWT_SECRET=change_me_super_secret
+JWT_EXPIRES=7d
+
+
+# Server
+PORT=5001
+CLIENT_ORIGIN=http://localhost:5173
